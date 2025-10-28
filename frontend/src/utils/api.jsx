@@ -145,7 +145,7 @@ class Api {
 
 /* instancia */
 export const api = new Api({
-  url: "http://localhost:3000",
+  url: "https://api.aroundeu.chickenkiller.com/api",
   headers: {
     "Content-Type": "application/json",
   },

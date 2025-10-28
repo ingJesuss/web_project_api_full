@@ -32,17 +32,16 @@ app.use(cors(corsOptions));
 app.use(express.json());
 
 // 🆕 RUTAS PÚBLICAS (no necesitan autenticación)
-app.post('/signin', validateLogin, login);
 app.post('/signup', validateRegister, createUser);
+app.post('/signin', validateLogin, login);
 
 // Middleware de autorización (verifica JWT)
 const authenticateToken = require('./middlewares/auth');
 
-app.use(authenticateToken);
-
 // 🔐 RUTAS PROTEGIDAS (necesitan autenticación)
-app.use('/users', usersRoutes);
-app.use('/cards', cardsRoutes);
+app.use('/api', authenticateToken);
+app.use('/api/users', usersRoutes);
+app.use('/api/cards', cardsRoutes);
 
 // Middleware para rutas no encontradas
 app.use((req, res, next) => {
