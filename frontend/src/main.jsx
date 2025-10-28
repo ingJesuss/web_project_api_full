@@ -11,3 +11,6 @@ createRoot(document.getElementById("root")).render(
     </BrowserRouter>
   </StrictMode>
 );
+// Cache buster Tue Oct 28 05:37:17 UTC 2025
+console.log('NUEVA VERSION 1761629923');
+// Final fix 1761630643

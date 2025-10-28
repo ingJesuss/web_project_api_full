@@ -16,7 +16,7 @@ class Api {
   }
   //metodo para obtener la infromación del Usuario
   getUserInfo() {
-    return fetch(`${this.url}/users/me`, {
+    return fetch(`${this.url}/api/users/me`, {
       headers: this._getHeaders(),
     })
       .then((res) => {
@@ -32,7 +32,7 @@ class Api {
   }
   /* metodo para obtener Cards */
   getInitialCards() {
-    return fetch(`${this.url}/cards`, {
+    return fetch(`${this.url}/api/cards`, {
       headers: this._getHeaders(),
     })
       .then((res) => {
@@ -51,7 +51,7 @@ class Api {
 
   /* metodo para editar datos de perfil */
   patchEditProfile({ name, about }) {
-    return fetch(`${this.url}/users/profile`, {
+    return fetch(`${this.url}/api/users/profile`, {
       method: "PATCH",
       headers: this._getHeaders(),
       body: JSON.stringify({ name, about }),
@@ -69,7 +69,7 @@ class Api {
   }
   //metodo para generar una nueva Card
   postNewCard({ name, link }) {
-    return fetch(`${this.url}/cards`, {
+    return fetch(`${this.url}/api/cards`, {
       method: "POST",
       headers: this._getHeaders(),
       body: JSON.stringify({ name, link }),
@@ -88,7 +88,7 @@ class Api {
 
   //metodo para eliminar una Card
   deleteCard(cardId) {
-    return fetch(`${this.url}/cards/${cardId}`, {
+    return fetch(`${this.url}/api/cards/${cardId}`, {
       method: "DELETE",
       headers: this._getHeaders(),
     }).then((res) => {
@@ -102,7 +102,7 @@ class Api {
 
   //metodo para likes
   putLikeCard(cardId) {
-    return fetch(`${this.url}/cards/${cardId}/likes`, {
+    return fetch(`${this.url}/api/cards/${cardId}/likes`, {
       method: "PUT",
       headers: this._getHeaders(),
     }).then((res) => {
@@ -115,7 +115,7 @@ class Api {
   }
   //metodo para quitar likes
   deleteLikeCard(cardId) {
-    return fetch(`${this.url}/cards/${cardId}/likes`, {
+    return fetch(`${this.url}/api/cards/${cardId}/likes`, {
       method: "DELETE",
       headers: this._getHeaders(),
     }).then((res) => {
@@ -129,7 +129,7 @@ class Api {
 
   //metodo para cambiar foto de perfil
   setUserAvatar({ avatar }) {
-    return fetch(`${this.url}/users/avatar`, {
+    return fetch(`${this.url}/api/users/avatar`, {
       method: "PATCH",
       headers: this._getHeaders(),
       body: JSON.stringify({ avatar }),
@@ -145,7 +145,7 @@ class Api {
 
 /* instancia */
 export const api = new Api({
-  url: "https://api.aroundeu.chickenkiller.com/api",
+  url: "https://api.aroundeu.chickenkiller.com",
   headers: {
     "Content-Type": "application/json",
   },

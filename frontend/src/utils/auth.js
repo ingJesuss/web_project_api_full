@@ -9,7 +9,7 @@ const _checkResponse = (res) => {
 
 //registro
 export const register = (email, password) => {
-  return fetch(`${BASE_URL}/signup`, {
+  return fetch(`${BASE_URL}/api/signup`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -20,7 +20,7 @@ export const register = (email, password) => {
 
 //login
 export const authorize = (email, password) => {
-  return fetch(`${BASE_URL}/signin`, {
+  return fetch(`${BASE_URL}/api/signin`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -32,7 +32,7 @@ export const authorize = (email, password) => {
 //verificar token
 
 export const checkToken = (token) => {
-  return fetch(`${BASE_URL}/users/me`, {
+  return fetch(`${BASE_URL}/api/users/me`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
